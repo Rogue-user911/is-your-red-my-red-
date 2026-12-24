@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is your red my red?</title>
+<meta name="claude:search" content="An interactive philosophy lesson on the inverted spectrum for high school students. Visitors question a friend with swapped colours, find their blue-green boundary, map which colours feel alike, and try colour blindness simulations and an illusion.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ecebe7;--card:#f8f7f3;--ink:#1c1c1c;--line:#8a8a85;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Atkinson Hyperlegible",Verdana,sans-serif}
+main{max-width:40rem;margin:auto;padding:1rem}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.4rem,10vw,4rem);margin:2rem 0 1rem}
+section{border-top:1px solid var(--line);padding:2rem 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:.5rem .8rem;margin:.2rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin:.8rem 0}
+.sw{width:4rem;height:4rem}
+.big{flex:1;min-width:8rem;height:9rem}
+input[type=range]{width:100%}
+.box{background:var(--card);padding:.8rem 1rem;border-radius:4px;min-height:1.6em}
+svg{width:100%;max-width:22rem;display:block;margin:auto}
+summary{cursor:pointer;font-weight:700;margin:.6rem 0}
+.stage{background:#0c0c10;color:#fff;border-radius:1.5rem;padding:1.5rem 1rem;margin-top:1rem;text-align:center}
+.stage h1{font-size:clamp(2.8rem,13vw,5.5rem);margin:.5rem 0 1.5rem;letter-spacing:-.03em}
+.minds{display:flex;justify-content:center;gap:4%}
+.minds figure{margin:0;width:46%;max-width:14rem}
+.orb{aspect-ratio:1;border-radius:50%;background:hsl(0 75% 48%);box-shadow:0 0 60px -5px hsl(0 75% 48%);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}}
+.say{font:500 1.8rem Literata,Georgia,serif}
+#wheel{-webkit-appearance:none;appearance:none;height:1.2rem;border-radius:1rem;background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+#wheel::-webkit-slider-thumb{-webkit-appearance:none;width:2rem;height:2rem;border-radius:50%;background:#fff;border:4px solid #000}
+main{counter-reset:s}
+section{border:0;background:var(--card);border-radius:1.5rem;padding:1.5rem;margin:1.5rem 0}
+section button,section .box{background:var(--bg)}
+section button[aria-pressed=true]{background:var(--ink)}
+h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-top:0}
+.big{border-radius:1rem}
+.sw{border-radius:50%}
+section h2::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:2.4rem;height:2.4rem;margin-bottom:.6rem;border-radius:50%;background:var(--ink);color:var(--bg);font-size:1.2rem}
+section:last-of-type h2::before{content:'?'}
+body{background:var(--bg) radial-gradient(#0002 1px,transparent 1.5px) 0 0/7px 7px}
+.stage{background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:2px;position:relative;overflow:hidden;box-shadow:5px 5px 0 #0002}
+.stage::before{content:'';position:absolute;inset:0 0 auto;height:11rem;background:radial-gradient(#0005 1.5px,transparent 2px) 0 0/8px 8px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
+.stage>*{position:relative}
+.stage::after{content:'Case still open';display:inline-block;border:3px double var(--ink);padding:.2rem .8rem;transform:rotate(-4deg);font:700 1.1rem 'Courier Prime',Courier,monospace}
+.stage h1{border-bottom:4px double var(--ink);padding-bottom:1rem}
+section{border:1px solid var(--line);border-radius:2px;box-shadow:5px 5px 0 #0002}
+section h2{border-bottom:1px solid var(--line);padding-bottom:.6rem}
+section h2::before{border-radius:0;font-family:'Courier Prime',Courier,monospace}
+button,.box,.big{border-radius:2px}
+.box{border-left:4px solid var(--ink);font-family:'Courier Prime',Courier,monospace}
+</style>
+</head>
+<body>
+<main>
+<div class="stage">
+<h1>Is your red my red?</h1>
+<div class="minds">
+<figure><svg viewBox="0 0 200 100" role="img" aria-label="Your eye looking at a red apple"><path d="M5 50Q45 15 85 50Q45 85 5 50Z" fill="#fff" stroke="#1c1c1c" stroke-width="3"/><circle cx="57" cy="50" r="15" fill="#6d5846"/><circle cx="61" cy="50" r="7" fill="#111"/><path d="M92 50H118" stroke="#1c1c1c" stroke-width="2" stroke-dasharray="4 4"/><path d="M160 32C185 18 203 45 190 68C180 90 170 90 160 83C150 90 140 90 130 68C117 45 135 18 160 32Z" fill="#c62828"/><path d="M160 32Q158 18 168 10" fill="none" stroke="#5d4037" stroke-width="4"/></svg><figcaption>Your experience<div class="say">“Red”</div></figcaption></figure>
+<figure><svg viewBox="0 0 200 100" role="img" aria-label="Sam’s eye looking at an apple that appears green to Sam"><path d="M5 50Q45 15 85 50Q45 85 5 50Z" fill="#fff" stroke="#1c1c1c" stroke-width="3"/><circle cx="57" cy="50" r="15" fill="#6d5846"/><circle cx="61" cy="50" r="7" fill="#111"/><path d="M92 50H118" stroke="#1c1c1c" stroke-width="2" stroke-dasharray="4 4"/><path d="M160 32C185 18 203 45 190 68C180 90 170 90 160 83C150 90 140 90 130 68C117 45 135 18 160 32Z" fill="#2e7d32"/><path d="M160 32Q158 18 168 10" fill="none" stroke="#5d4037" stroke-width="4"/></svg><figcaption>Sam’s experience<div class="say">“Red”</div></figcaption></figure>
+</div>
+<p>Same apple, same word. Different inner colour?</p>
+</div>
+<p>You and a friend point at a fire truck and both say “red”. But you learned that word by pointing at things, not by looking inside each other’s minds. So how would you know you’re having the same experience?</p>
+<p>This is a puzzle, not a discovery. Nobody has shown that everyone sees different colours. The question is whether we could tell.</p>
+
+<section>
+<h2>Question your friend</h2>
+<p>Imagine Sam was born with red and green swapped on the inside. Sam grew up hearing everyone call fire trucks “red”. Ask anything.</p>
+<div id="qs"></div>
+<p class="box" id="ans" aria-live="polite">Sam is waiting.</p>
+<div class="row">
+ <div class="big" style="background:#c62828" role="img" aria-label="your experience: red"></div>
+ <div class="big" id="sam" style="background:var(--card);display:grid;place-items:center">Sam’s mind is hidden</div>
+</div>
+<button id="peek" aria-pressed="false">Peek inside Sam’s mind</button>
+<p>The peek button is the cheat. In real life there isn’t one. This is the <b>inverted spectrum</b>: John Locke raised a version in 1689, using a violet and a marigold.</p>
+</section>
+
+<section>
+<h2>Can the swap really go unnoticed?</h2>
+<p>A critic says no: colours aren’t interchangeable. Pure yellow looks much lighter than pure blue. Strip the hue and check.</p>
+<div class="row"><div class="big grey" data-c="#ffff00" data-g="#ededed" style="background:#ffff00" role="img" aria-label="yellow"></div><div class="big grey" data-c="#0000ff" data-g="#4c4c4c" style="background:#0000ff" role="img" aria-label="blue"></div></div>
+<button id="grey" aria-pressed="false">Show lightness only</button>
+<p>If Sam’s yellow and blue traded places, Sam might call the wrong one “lighter” and get caught. So a secret swap would need to preserve every such relationship. Whether any swap could is still argued.</p>
+</section>
+
+<section>
+<h2>Where does your green end?</h2>
+<p>Drag until the square <em>just</em> stops being green and becomes blue.</p>
+<div class="big" id="bg" role="img" aria-label="test colour"></div>
+<input type="range" id="hue" min="130" max="230" value="130" aria-label="hue from green to blue">
+<button id="mark">This is my boundary</button>
+<p class="box" id="bout" aria-live="polite">Try it a few times.</p>
+<p>A friend on the same screen may stop somewhere else. That shows you <em>sort</em> colours differently. It doesn’t show what either of you experiences.</p>
+</section>
+
+<section>
+<h2>Map your own colour space</h2>
+<p>Even if we can’t compare raw experiences, we can compare how colours relate to each other. How alike are these two?</p>
+<div class="row"><div class="big" id="a"></div><div class="big" id="b"></div></div>
+<div id="rate"></div>
+<p id="prog" aria-live="polite"></p>
+<div id="map"></div>
+</section>
+
+<section>
+<h2>Where people do differ</h2>
+<p>Colour blindness changes which colours can be told apart. Roughly 1 in 12 males of Northern European descent has a red-green form.</p>
+<div class="row" id="cvd"></div>
+<div id="modes"></div>
+<p>These filters are approximations. They show which colours may get confused, not what it feels like.</p>
+<h3>Same colour, different look</h3>
+<div class="row" style="gap:0"><div class="big ctx" data-c="#e6c229" style="background:#e6c229;display:grid;place-items:center"><div class="sw" style="background:#888"></div></div><div class="big ctx" data-c="#3949ab" style="background:#3949ab;display:grid;place-items:center"><div class="sw" style="background:#888"></div></div></div>
+<button id="ctx" aria-pressed="false">Remove the backgrounds</button>
+<p>Both small squares are the identical grey. Your brain builds colour from context, not just from the light at one spot.</p>
+</section>
+
+<section>
+<h2>So, what’s the verdict?</h2>
+<p><b>Supported:</b> people with typical colour vision tend to relate colours to each other in similar ways. A <a href="https://www.eurekalert.org/news-releases/1080675" target="_blank" rel="noopener">2025 study of similarity judgements</a> found this at group level, and colourblind groups differed.</p>
+<p><b>Also supported:</b> a <a href="https://www.jneurosci.org/content/early/2025/09/08/JNEUROSCI.2717-20.2025" target="_blank" rel="noopener">small brain-imaging study</a> (15 people) predicted which colour someone saw using other people’s brain data.</p>
+<p><b>Still open:</b> whether your red <em>feels</em> like mine. Similar behaviour and brain activity make it a reasonable guess for many people, but they aren’t proof.</p>
+<h3>Argue about it</h3>
+<details><summary>If no test could ever detect a difference, is there one?</summary><p>Some philosophers say the question is then empty. Others say experience is real even when it can’t be measured. Which costs you more to believe?</p></details>
+<details><summary>Could someone learn what red is like from books alone?</summary><p>Frank Jackson’s 1982 thought experiment imagines Mary, who knows all the science of colour but has only seen black and white. When she sees red, does she learn something new?</p></details>
+<details><summary>Do words need private experiences at all?</summary><p>Wittgenstein imagined everyone having a box with a “beetle” that only its owner can see. The word could work even if every box held something different.</p></details>
+<p>Screens and room lighting vary, so treat every activity here as a demonstration, not a measurement. Nothing you do is saved or sent.</p>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+function btn(p,t,f){const e=document.createElement('button');e.textContent=t;e.onclick=()=>f(e);$(p).append(e);return e}
+function toggle(id,f){$(id).onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);f(on)}}
+[['What colour is a fire truck?','“Red, obviously.”'],['Is it a warm colour?','“Yes. Red is warm. Everyone says so.”'],['What colour is grass?','“Green.”'],['Does red mean stop?','“Of course. Stop signs are red.”']].forEach(([q,a])=>btn('#qs',q,()=>$('#ans').textContent='Sam: '+a));
+toggle('#peek',on=>{const s=$('#sam');s.style.background=on?'#2e7d32':'var(--card)';s.textContent=on?'':'Sam’s mind is hidden';s.setAttribute('aria-label',on?'Sam’s experience: green':'hidden')});
+toggle('#grey',on=>all('.grey').forEach(e=>e.style.background=on?e.dataset.g:e.dataset.c));
+toggle('#ctx',on=>all('.ctx').forEach(e=>e.style.background=on?'transparent':e.dataset.c));
+const marks=[],paint=()=>$('#bg').style.background=`hsl(${$('#hue').value} 70% 40%)`;
+$('#hue').oninput=paint;paint();
+$('#mark').onclick=()=>{marks.push(+$('#hue').value);$('#bout').textContent='Your marks: '+marks.join(', ')+'. Average hue: '+Math.round(marks.reduce((a,b)=>a+b)/marks.length)+'.';$('#hue').value=marks.length%2?230:130;paint()};
+const C=['#d32f2f','#ef7d00','#f2d600','#2e8b3d','#1e63c6','#7b3fb0'],N=['red','orange','yellow','green','blue','purple'],P=[];
+C.forEach((_,i)=>C.forEach((_,j)=>{if(i<j)P.push([i,j])}));
+P.sort(()=>Math.random()-.5);
+let k=0,R=[];
+function show(){const [i,j]=P[k];[['#a',i],['#b',j]].forEach(([s,n])=>{$(s).style.background=C[n];$(s).setAttribute('aria-label',N[n])});$('#prog').textContent=`Pair ${k+1} of ${P.length}`}
+['1 very different','2','3','4','5 very alike'].forEach((t,v)=>btn('#rate',t,()=>{if(k>=P.length)return;R.push([...P[k],4.5-v]);if(++k<P.length)show();else draw()}));
+function draw(){
+ const X=C.map((_,i)=>[2*Math.cos(i*1.047),2*Math.sin(i*1.047)]);
+ for(let n=0;n<600;n++)R.forEach(([i,j,d])=>{const x=X[i][0]-X[j][0],y=X[i][1]-X[j][1],l=Math.hypot(x,y)||.01,g=.03*(d-l)/l;X[i][0]+=g*x;X[i][1]+=g*y;X[j][0]-=g*x;X[j][1]-=g*y});
+ const m=[0,1].map(a=>X.reduce((s,p)=>s+p[a],0)/6),r=Math.max(...X.map(p=>Math.hypot(p[0]-m[0],p[1]-m[1])))||1;
+ $('#map').innerHTML='<svg viewBox="-120 -120 240 240" role="img" aria-label="Map of your colour judgements">'+X.map((p,i)=>{const x=(p[0]-m[0])/r*90,y=(p[1]-m[1])/r*90;return `<circle cx="${x}" cy="${y}" r="14" fill="${C[i]}"/><text x="${x}" y="${y+26}" text-anchor="middle" font-size="11" fill="currentColor">${N[i]}</text>`}).join('')+'</svg><p>Colours you judged alike sit closer. Compare the shape, not which way it faces. If Sam’s map had the same shape, could you rule out a swap?</p>';
+ $('#prog').textContent='Done.';
+ btn('#map','Start again',()=>{k=0;R=[];P.sort(()=>Math.random()-.5);$('#map').innerHTML='';show()});
+}
+show();
+const M={'Typical':null,'Deutan (green-weak)':[.367,.861,-.228,.280,.673,.047,-.012,.043,.969],'Protan (red-weak)':[.152,1.053,-.205,.115,.786,.099,-.004,-.048,1.052],'Tritan (blue-weak)':[1.256,-.077,-.179,-.078,.931,.148,.005,.691,.304]};
+const lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,srgb=v=>{v=Math.min(1,Math.max(0,v));return Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055))};
+function sim(h,m){if(!m)return h;const c=[1,3,5].map(i=>lin(parseInt(h.slice(i,i+2),16)/255));return `rgb(${[0,3,6].map(r=>srgb(m[r]*c[0]+m[r+1]*c[1]+m[r+2]*c[2]))})`}
+C.forEach((c,i)=>{const d=document.createElement('div');d.innerHTML=`<div class="sw" style="background:${c}"></div>${N[i]}`;$('#cvd').append(d)});
+Object.keys(M).forEach((n,i)=>{const b=btn('#modes',n,()=>{all('#modes button').forEach(e=>e.setAttribute('aria-pressed',e===b));all('#cvd .sw').forEach((e,j)=>e.style.background=sim(C[j],M[n]))});b.setAttribute('aria-pressed',!i)});
+</script>
+</body>
+</html>
